@@ -1,0 +1,30 @@
+/* ===== Make the entire NotebookLM page RTL ===== */
+
+body {
+    direction: rtl !important;
+    text-align: right !important;
+    font-family: Tahoma, "Vazirmatn", sans-serif !important;
+}
+
+/* Better line-height for Persian readability */
+p, span, li, div, h1, h2, h3, h4, h5, h6 {
+    line-height: 1.8 !important;
+}
+
+/* ===== Keep code/pre blocks LTR ===== */
+code,
+pre,
+code-block-element-view,
+code-block-element-view pre,
+code-block-element-view code {
+    direction: ltr !important;
+    text-align: left !important;
+    font-family: monospace !important;
+}
+
+/* Inline code stays LTR but flows inline */
+:not(pre) > code {
+    direction: ltr !important;
+    text-align: left !important;
+    display: inline-block;
+}

@@ -1,8 +1,15 @@
 const RTL_STYLE = `
+  @font-face {
+    font-family: "NLM Sahel Persian";
+    src: local("Sahel");
+    font-style: normal;
+    font-weight: 400;
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+  }
+
   body, html {
     direction: rtl !important;
     text-align: right !important;
-    font-family: Tahoma, "Vazirmatn", sans-serif !important;
   }
   p, span, li, div, h1, h2, h3, h4, h5, h6,
   label, button, input, textarea {
@@ -20,6 +27,26 @@ const RTL_STYLE = `
   }
 `;
 
+const PERSIAN_FONT_FAMILY = '"NLM Sahel Persian"';
+const styledElements = new WeakSet();
+
+function applyPersianFont(doc) {
+  try {
+    if (!doc || !doc.defaultView) return;
+    for (const element of doc.querySelectorAll("*")) {
+      if (styledElements.has(element)) continue;
+      styledElements.add(element);
+      const currentFamily = doc.defaultView.getComputedStyle(element).fontFamily;
+      if (currentFamily.startsWith(PERSIAN_FONT_FAMILY)) continue;
+      element.style.setProperty(
+        "font-family",
+        `${PERSIAN_FONT_FAMILY}, ${currentFamily || "sans-serif"}`,
+        "important",
+      );
+    }
+  } catch (e) {}
+}
+
 function addStyle(doc) {
   try {
     if (!doc || !doc.createElement) return;
@@ -36,6 +63,7 @@ function processAllFrames(doc) {
   try {
     if (!doc) return;
     addStyle(doc);
+    applyPersianFont(doc);
     const iframes = doc.querySelectorAll("iframe");
     for (const iframe of iframes) {
       try {

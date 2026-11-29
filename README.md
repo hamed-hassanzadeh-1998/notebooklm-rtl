@@ -1,61 +1,53 @@
 # NotebookLM RTL
 
-A Firefox extension that makes [Google NotebookLM](https://notebook.google.com) fully **right-to-left (RTL)** for Persian and Arabic users.
+A Firefox extension that applies a right-to-left (RTL) layout to [NotebookLM](https://notebook.google.com) for Persian and Arabic users.
 
-## The Problem
+The extension runs only on `https://notebook.google.com/*`. Persian and Arabic-script characters use the locally installed **Sahel** font; other characters retain the page's original fonts. Existing font weights and bold styling are preserved.
 
-Google NotebookLM displays all content left-to-right (LTR). This makes Persian and Arabic text hard to read — paragraphs feel reversed, line breaks look wrong, and the reading flow is unnatural.
-
-## The Solution
-
-This extension injects CSS into NotebookLM to make the entire page RTL:
+## Features
 
 - **Persian and Arabic text** — uses the locally installed Sahel font; other text keeps the page's default font
-- **AI responses** — right-aligned with proper Persian fonts
+- **AI responses** — right-aligned
 - **Your messages** — right-aligned
 - **Notebook title & summary** — right-aligned
 - **Suggestion chips** — right-aligned
 - **All menus and panels** — right-aligned
 - **Code blocks** — stay LTR (so code doesn't break)
 
-## Screenshots
+## Font requirement
 
-| Before | After |
-|--------|-------|
-| Text is left-aligned and hard to read | Text is right-aligned with proper flow |
+Install the **Sahel** font on your system and make sure its family name is `Sahel`. The extension references the local font; it does not bundle or install it. If Sahel is unavailable, the page's existing font is used.
 
 ## Installation
 
-### From Firefox Add-ons (Recommended)
+To load the extension temporarily in Firefox:
 
-1. Go to [NotebookLM RTL on Firefox Add-ons](#) *(link coming soon)*
-2. Click **Add to Firefox**
-3. Done! Open [NotebookLM](https://notebook.google.com) and enjoy RTL.
-
-### Manual Installation (for developers)
-
-1. Clone this repo:
+1. Clone this repository:
    ```bash
    git clone https://github.com/hamed-hassanzadeh-1998/notebooklm-rtl.git
    ```
-2. Open Firefox and go to `about:debugging`
-3. Click **This Firefox** → **Load Temporary Add-on**
-4. Select `manifest.json` from the cloned folder
-5. Open [NotebookLM](https://notebook.google.com)
+2. Open `about:debugging` in Firefox.
+3. Select **This Firefox** → **Load Temporary Add-on**.
+4. Choose `manifest.json` from the cloned repository.
+5. Open [NotebookLM](https://notebook.google.com).
 
 ## Files
 
 | File | Purpose |
 |------|---------|
-| `manifest.json` | Extension config (name, version, permissions, content scripts) |
-| `rtl.css` | Main RTL styles injected into the page |
-| `inject-rtl.js` | JS that injects RTL styles into iframes |
+| `manifest.json` | Extension metadata and the site-specific content-script match |
+| `rtl.css` | RTL layout and local Sahel font-face definition |
+| `inject-rtl.js` | Applies the Persian font while preserving each element's original fallback font |
 
 ## Known Limitations
 
-- **Quiz and Flashcard sections** are loaded inside sandboxed `blob:` iframes by Google. Due to browser security restrictions, no extension can modify their content.
+- Some sandboxed or cross-origin embedded content may not allow the extension's styles to be applied.
 
 ## Changelog
+
+### Unreleased
+- Restrict the extension to `https://notebook.google.com/*`.
+- Use the local Sahel font for Persian and Arabic-script characters while preserving the original font for other characters.
 
 ### v2.0
 - Full page RTL (previously only AI responses were RTL)
@@ -64,7 +56,7 @@ This extension injects CSS into NotebookLM to make the entire page RTL:
 ### v1.0
 - Initial release
 - RTL for AI responses only
-- Persian fonts (Tahoma, Vazirmatn)
+- Persian font styling
 - Code blocks stay LTR
 
 ## Contributing

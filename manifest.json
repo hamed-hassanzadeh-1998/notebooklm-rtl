@@ -2,11 +2,18 @@
   "manifest_version": 3,
   "name": "NotebookLM RTL",
   "version": "2.0",
-  "description": "Applies RTL styling to notebook.google.com and uses the local Sahel font for Persian text.",
+  "description": "Applies localized RTL text direction and Vazirmatn typography on NotebookLM.",
+  "host_permissions": [
+    "https://notebook.google.com/*",
+    "https://notebooklm.google.com/*",
+    "https://*.scf.usercontent.goog/*"
+  ],
   "content_scripts": [
     {
       "matches": [
-        "https://notebook.google.com/*"
+        "https://notebook.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://*.scf.usercontent.goog/*"
       ],
       "css": [
         "rtl.css"
@@ -18,6 +25,18 @@
       "match_about_blank": true,
       "match_origin_as_fallback": true,
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/Vazirmatn[wght].woff2"
+      ],
+      "matches": [
+        "https://notebook.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://*.scf.usercontent.goog/*"
+      ]
     }
   ],
   "browser_specific_settings": {
